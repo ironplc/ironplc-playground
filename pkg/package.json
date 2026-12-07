@@ -5,7 +5,7 @@
     "Garret Fick"
   ],
   "description": "Browser-based compiler and runtime for IronPLC",
-  "version": "0.258.0",
+  "version": "0.259.0",
   "license": "MIT",
   "repository": {
     "type": "git",
