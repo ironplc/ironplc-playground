@@ -347,10 +347,10 @@ const librariesParam = (params.get("libraries") || "")
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
-// The served library sources, once fetched: a JSON array of `.st` file
-// contents ready to hand to the WASM compile path. Empty until fetched (and
-// when no library is activated), which the compiler treats as "no library".
-let activatedLibrarySources = [];
+// The served library files, once fetched, ready to hand to the WASM compile
+// path. Empty until fetched (and when no library is activated), which the
+// compiler treats as "no library".
+let activatedLibraryFiles = [];
 // Fetch and load the activated libraries' plain-text files. Best-effort: a
 // missing index or file leaves the affected library inactive (its symbols stay
 // undefined and surface as ordinary diagnostics) rather than blocking the app.
@@ -369,7 +369,7 @@ async function loadActivatedLibraries() {
     catch {
         return;
     }
-    const sources = [];
+    const loaded = [];
     for (const name of librariesParam) {
         const files = index[name];
         if (!files) {
@@ -379,7 +379,7 @@ async function loadActivatedLibraries() {
             try {
                 const response = await fetch(path);
                 if (response.ok) {
-                    sources.push(await response.text());
+                    loaded.push({ name, path, source: await response.text() });
                 }
             }
             catch {
@@ -387,13 +387,13 @@ async function loadActivatedLibraries() {
             }
         }
     }
-    activatedLibrarySources = sources;
+    activatedLibraryFiles = loaded;
 }
-// The activated library sources as the WASM compile path expects them: a JSON
-// array of `.st` file contents, or "" when none are active.
+// The activated library files as the WASM compile path expects them: a JSON
+// array of `{name, path, source}` objects, or "" when none are active.
 function getLibraries() {
-    return activatedLibrarySources.length > 0
-        ? JSON.stringify(activatedLibrarySources)
+    return activatedLibraryFiles.length > 0
+        ? JSON.stringify(activatedLibraryFiles)
         : "";
 }
 // Populate the dialect picker from the compiler-provided list (via the WASM
