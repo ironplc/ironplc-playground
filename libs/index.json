@@ -1,5 +1,6 @@
 {
   "Tc2_BuiltIns": [
+    "libs/Tc2_BuiltIns/1.0.0/ST_LibVersion.st",
     "libs/Tc2_BuiltIns/1.0.0/Tc2_BuiltIns.st"
   ],
   "Tc2_Math": [
@@ -9,6 +10,7 @@
     "libs/Tc2_System/1.0.0/Tc2_System.st"
   ],
   "Tc2_Utilities": [
+    "libs/Tc2_Utilities/1.0.0/TIMESTRUCT.st",
     "libs/Tc2_Utilities/1.0.0/Tc2_Utilities.st"
   ]
 }

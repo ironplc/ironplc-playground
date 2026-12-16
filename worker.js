@@ -41,6 +41,7 @@ self.onmessage = (e) => {
     }
     try {
         let json;
+        const start = performance.now();
         switch (data.command) {
             case "compile":
                 json = compile(data.source, data.dialect || "", data.allows || "", data.libraries || "");
@@ -67,7 +68,7 @@ self.onmessage = (e) => {
                 return;
             }
         }
-        post({ id, type: "result", json });
+        post({ id, type: "result", json, execMs: performance.now() - start });
     }
     catch (err) {
         post({ id, type: "error", error: String(err) });
