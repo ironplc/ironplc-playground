@@ -1,4 +1,23 @@
 /**
+ * Return the selectable base sets as a JSON array so the UI builds its base
+ * set picker from the compiler's own [`BaseSetName`] list. None is the
+ * default: with none selected, the profile's base set applies.
+ * @returns {string}
+ */
+export function base_sets() {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const ret = wasm.base_sets();
+        deferred1_0 = ret[0];
+        deferred1_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
  * Parse IEC 61131-3 source code and produce bytecode.
  *
  * Returns a JSON string with shape:
@@ -18,12 +37,12 @@
  * ```
  * Line and column are 1-based.
  * @param {string} source
- * @param {string} dialect
+ * @param {string} selection
  * @param {string} allows
  * @param {string} libraries
  * @returns {string}
  */
-export function compile(source, dialect, allows, libraries) {
+export function compile(source, selection, allows, libraries) {
     let deferred5_0;
     let deferred5_1;
     try {
@@ -31,7 +50,7 @@ export function compile(source, dialect, allows, libraries) {
         try {
             ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len0 = WASM_VECTOR_LEN;
-            ptr1 = passStringToWasm0(dialect, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            ptr1 = passStringToWasm0(selection, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len1 = WASM_VECTOR_LEN;
             ptr2 = passStringToWasm0(allows, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len2 = WASM_VECTOR_LEN;
@@ -50,25 +69,6 @@ export function compile(source, dialect, allows, libraries) {
         return getStringFromWasm0(ret[0], ret[1]);
     } finally {
         wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
-    }
-}
-
-/**
- * Return the selectable dialects as a JSON array so the UI builds its dialect
- * picker from the compiler's own [`Dialect`] list. This keeps the picker from
- * drifting out of sync with the dialects the compiler actually supports.
- * @returns {string}
- */
-export function dialects() {
-    let deferred1_0;
-    let deferred1_1;
-    try {
-        const ret = wasm.dialects();
-        deferred1_0 = ret[0];
-        deferred1_1 = ret[1];
-        return getStringFromWasm0(ret[0], ret[1]);
-    } finally {
-        wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
     }
 }
 
@@ -112,12 +112,12 @@ export function init_panic_hook() {
  * across calls to [`step`]. Returns a JSON `StepResult` with `total_scans: 0`.
  * @param {string} source
  * @param {number} cycle_time_us
- * @param {string} dialect
+ * @param {string} selection
  * @param {string} allows
  * @param {string} libraries
  * @returns {string}
  */
-export function load_program(source, cycle_time_us, dialect, allows, libraries) {
+export function load_program(source, cycle_time_us, selection, allows, libraries) {
     let deferred6_0;
     let deferred6_1;
     try {
@@ -126,7 +126,7 @@ export function load_program(source, cycle_time_us, dialect, allows, libraries) 
         try {
             ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len0 = WASM_VECTOR_LEN;
-            ptr1 = passStringToWasm0(dialect, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            ptr1 = passStringToWasm0(selection, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len1 = WASM_VECTOR_LEN;
             ptr2 = passStringToWasm0(allows, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len2 = WASM_VECTOR_LEN;
@@ -145,6 +145,24 @@ export function load_program(source, cycle_time_us, dialect, allows, libraries) 
         return getStringFromWasm0(ret[0], ret[1]);
     } finally {
         wasm.__wbindgen_free(deferred6_0, deferred6_1, 1);
+    }
+}
+
+/**
+ * Return the selectable profiles as a JSON array so the UI builds its
+ * profile picker from the compiler's own [`Profile`] list.
+ * @returns {string}
+ */
+export function profiles() {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const ret = wasm.profiles();
+        deferred1_0 = ret[0];
+        deferred1_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
     }
 }
 
@@ -200,12 +218,12 @@ export function run(bytecode_base64, scans) {
  * Returns a JSON string with both compilation diagnostics and execution results.
  * @param {string} source
  * @param {number} scans
- * @param {string} dialect
+ * @param {string} selection
  * @param {string} allows
  * @param {string} libraries
  * @returns {string}
  */
-export function run_source(source, scans, dialect, allows, libraries) {
+export function run_source(source, scans, selection, allows, libraries) {
     let deferred6_0;
     let deferred6_1;
     try {
@@ -214,7 +232,7 @@ export function run_source(source, scans, dialect, allows, libraries) {
         try {
             ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len0 = WASM_VECTOR_LEN;
-            ptr1 = passStringToWasm0(dialect, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            ptr1 = passStringToWasm0(selection, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len1 = WASM_VECTOR_LEN;
             ptr2 = passStringToWasm0(allows, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len2 = WASM_VECTOR_LEN;
